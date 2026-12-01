@@ -86,17 +86,19 @@ The fingerprint says who wrote the file. It never gives faf permission to take a
 Everything `faf export` does is importable — the same renderers, the same injector, the same repo enrichment. An MCP server or an editor extension writes the same bytes the CLI writes, instead of carrying a copy that drifts.
 
 ```ts
-import { readFaf, enrichFromRepo, writeAgentsMd } from 'faf-cli';
+import { findFafFile, readFaf, enrichFromRepo, factsRefFor, writeAgentsMd } from 'faf-cli';
 
-const data = readFaf(`${dir}/project.faf`);
-writeAgentsMd(dir, enrichFromRepo(dir, data));   // exactly `faf export --agents`
-// optional third argument: the facts file's path relative to dir (default 'project.faf')
+const fafPath = findFafFile(dir);                  // project.faf, a legacy .faf, or one folder up
+if (!fafPath) throw new Error('no project.faf');
+const data = readFaf(fafPath);
+writeAgentsMd(dir, enrichFromRepo(dir, data), factsRefFor(dir, fafPath));   // exactly `faf export --agents`
 ```
 
 | Export | Does |
 |---|---|
 | `renderAgentsMd` · `renderGeminiMd` · `renderCursorrules` · `renderClaudeMd` · `renderCopilotInstructions` | render one target from `.faf` data — returns the string |
 | `writeAgentsMd` · `writeGeminiMd` · `writeCursorrules` · `writeClaudeMd` · `writeCopilotInstructions` | render + inject into the file in `dir` |
+| `factsRefFor(dir, fafPath)` | how the files written into `dir` name the facts file (`project.faf`, `.faf`, `../project.faf`): the third argument `faf export` passes to every writer. Both paths must exist |
 | `enrichFromRepo(dir, data)` | the repo-facts step `--agents` and `--gemini` run first: commands, key files, secrets location. Hand-authored values win. |
 | `injectFafBlock(path, block, start?, end?, { root }?)` · `findFafBlock(text)` | the managed-block injector — whole-line markers at column 0, fenced examples ignored, a file without markers prefixed, never taken over |
 | `updateExistingFaf(dir, existing)` · `assembleFreshFaf(dir)` · `writeFaf(path, data, { replace }?)` | what `faf auto` does — update an existing `project.faf` or build a fresh one. `writeFaf` on an existing file merges and keeps comments and exact values; `{ replace: true }` is the explicit overwrite. The goal and six W's are left empty: they are human slots, only suggested |
