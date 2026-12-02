@@ -20,6 +20,8 @@ No env vars, no config file. It works in the directory the IDE opened.
 
 Every tool runs in-process on the faf-cli this package bundles — the same scorer, the same renderers, the same block injector the CLI uses. Nothing shells out to a `faf` on your PATH. `faf_score` in the IDE and `faf score` in the terminal are the same function on the same bytes.
 
+The files it writes are the bytes `faf export` and `faf sync` write in the same folder: AGENTS.md with Before a release and CI, CLAUDE.md importing AGENTS.md, and the facts file named as found (`project.faf`, a legacy `.faf`, or `../project.faf` one folder up). The tools look for it where faf-cli does: the folder, then one folder up.
+
 ## The goal and six W's
 
 The goal and the six W's (who, what, why, where, when, how) are yours. faf-mcp suggests them and never writes one you haven't confirmed:
@@ -35,7 +37,7 @@ Fifteen shown by default; `FAF_TOOLS=all` exposes all twenty-nine. Every tool st
 
 | Tool | Does |
 |---|---|
-| `faf_auto` | zero → context: detect the stack, interrogate the repo, write `project.faf` and `CLAUDE.md` |
+| `faf_auto` | zero → context: detect the stack, interrogate the repo, write `project.faf` and `CLAUDE.md` in this folder (a `project.faf` one folder up is never rewritten) |
 | `faf_score` | AI-readiness 0–100 with the slot-by-slot gaps |
 | `faf_go` | the goal and six W's: suggestions with their source, for you to confirm |
 | `faf_agents` · `faf_cursor` · `faf_gemini` | import / export / sync `AGENTS.md`, `.cursorrules`, `GEMINI.md` |
