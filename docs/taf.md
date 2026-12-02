@@ -99,7 +99,7 @@ jobs:
           gotestsum --junitfile report.xml -- ./...
       - name: Print the receipt
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: Wolfe-Jam/taf-git@v3.0.0
+        uses: Wolfe-Jam/taf-git@v3.0.2
         with:
           test-output-file: report.xml
           target-branch: taf-receipts
