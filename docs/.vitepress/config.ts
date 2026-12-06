@@ -51,6 +51,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     items: [
       { text: 'Getting started', link: '/getting-started' },
       { text: 'Scoring', link: '/scoring' },
+      { text: 'Stacks', link: '/stacks' },
       { text: 'Export', link: '/export' },
       { text: 'Cards', link: '/cards' },
       { text: 'Compile', link: '/fafb' },
