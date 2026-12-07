@@ -44,6 +44,24 @@ Python is read from `pyproject.toml`, `setup.cfg`, `setup.py` (as text, never ru
 | hosting | PyPI, when a release workflow job publishes there |
 | who / when / what | suggested from trove classifiers: Intended Audience, Development Status, Topic |
 
+## Commands
+
+`commands.build`, `commands.test` and `commands.lint` in `project.faf` are each stack's own tool, from what the repo declares. AGENTS.md takes them from there.
+
+| Stack | Commands |
+|---|---|
+| JavaScript / TypeScript | `package.json` scripts, run with the declared package manager (`packageManager`, else the lockfile): `pnpm run`, `yarn`, `bun run`, else `npm run` |
+| Python | tox or nox when configured, else pytest; through `uv run`, `poetry run`, `pdm run` or `pipenv run`. Build: `uv build`, `poetry build` or `python -m build` when a PEP 517 backend is declared. Lint: `ruff check .` when Ruff is configured |
+| Java / Kotlin | `package` and `test` through `./mvnw` or `./gradlew` when committed, else `mvn` or `gradle` |
+| C# / .NET | `dotnet build` on the one solution or project; `dotnet test` when a test project exists (SDK-style projects only) |
+| Ruby | rspec, `bin/rails test` or the Rakefile's test task; `gem build`; rubocop; `bundle exec` beside a Gemfile |
+| Swift | `swift build`; `swift test` with a test target |
+| Dart / Flutter | `test` with a `test/` folder; `analyze` with `analysis_options.yaml` |
+| Rust | `cargo build --release`, `cargo test`; `cargo clippy` when Clippy is configured |
+| Go · Zig | `go build ./...` and `go test ./...`; `zig build`, and `zig build test` when build.zig has a test step |
+
+A Makefile, justfile or Taskfile target counts only by its whole name (`build`, `test`, `lint`, `check`): `make build-constraints` is not the build.
+
 ## Not read as declared
 
 Values a project generator writes are not the project's: Spring Initializr's `demo`, Android Studio's `My Application`, `module app`, and descriptions such as "A new Flutter project." A value built from a variable (`${project.name}`, `$(Name)`) is skipped too.
