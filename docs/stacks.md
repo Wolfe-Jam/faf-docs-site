@@ -52,7 +52,7 @@ Python is read from `pyproject.toml`, `setup.cfg`, `setup.py` (as text, never ru
 |---|---|
 | JavaScript / TypeScript | `package.json` scripts, run with the declared package manager (`packageManager`, else the lockfile): `pnpm run`, `yarn`, `bun run`, else `npm run` |
 | Python | tox or nox when configured, else pytest; through `uv run`, `poetry run`, `pdm run` or `pipenv run`. Build: `uv build`, `poetry build` or `python -m build` when a PEP 517 backend is declared. Lint: `ruff check .` when Ruff is configured |
-| Java / Kotlin | `package` and `test` through `./mvnw` or `./gradlew` when committed, else `mvn` or `gradle` |
+| Java / Kotlin | Maven: `package` and `test`; Gradle: `build` and `test`. Through `./mvnw` or `./gradlew` when committed, else `mvn` or `gradle` |
 | C# / .NET | `dotnet build` on the one solution or project; `dotnet test` when a test project exists (SDK-style projects only) |
 | Ruby | rspec, `bin/rails test` or the Rakefile's test task; `gem build`; rubocop; `bundle exec` beside a Gemfile |
 | Swift | `swift build`; `swift test` with a test target |
