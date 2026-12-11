@@ -8,7 +8,7 @@ faf-cli reads your repo and writes the context file your AI coding agent needs �
 faf git facebook/react
 ```
 
-Clones shallow, reads the tree — languages, frameworks, `docker-compose` services, `Makefile` targets — and writes a scored `project.faf`. No install of the repo, no config. Point it at anything on GitHub.
+Clones shallow, reads the tree — languages, frameworks, `docker-compose` services, `Makefile` targets — and prints a scored `.faf`: nothing is written to your folder (`--output <path>` saves it). No install of the repo, no config. Point it at anything on GitHub.
 
 ---
 
@@ -28,7 +28,7 @@ No install needed: `npx faf` and `pnpm dlx faf` work the same way. Or keep it: `
 faf
 ```
 
-Detects your stack, writes `project.faf`, scores it 0–100%.
+Detects your stack, writes `project.faf`, scores it 0–100%. Run it in your repo's root folder: that is the only place `project.faf` goes.
 
 ## C — Use it
 

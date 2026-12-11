@@ -21,7 +21,7 @@ Preview first, write later:
 faf migrate --dry-run
 faf cards --check
 faf server-card --check
-faf git <url> --stdout       # clones to a temp dir, prints the .faf
+faf git <url>                # clones to a temp dir, prints the .faf
 ```
 
 ## Writes your project files
@@ -36,7 +36,7 @@ faf git <url> --stdout       # clones to a temp dir, prints the .faf
 | `decompile <file> --output <path>` | the file you name |
 | `conductor import <path>` | merges into `project.faf` |
 | `memory etch`, `memory convert` | `soul.fafm` (or `-f` / `-o`) |
-| `git <url>` | `./project.faf`, after a shallow clone to a temp dir |
+| `git <url> --output <path>` | the file you name, after a shallow clone to a temp dir; without `--output` it only prints |
 | `card init` | `agent.fafa`; at a terminal it then offers to write the cards it gives: `.well-known/agent-card.json` (an A2A URL) or `server-card` (an MCP URL), plus `.well-known/ai-catalog.json` and `.well-known/ard.json` |
 | `cards` | your card files, as your `agent.fafa` allows: `.well-known/ai-catalog.json`, `.well-known/ard.json`, `.well-known/agent-card.json` (an A2A URL), `server-card` (an MCP URL), and it patches an existing `server.json`; with a `project.faf` the same files carry FAF context |
 | `server-card` | patches your existing `server.json` |

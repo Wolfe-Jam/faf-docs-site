@@ -62,6 +62,18 @@ Python is read from `pyproject.toml`, `setup.cfg`, `setup.py` (as text, never ru
 
 A Makefile, justfile or Taskfile target counts only by its whole name (`build`, `test`, `lint`, `check`): `make build-constraints` is not the build.
 
+`package.json` scripts fill `test` and `lint` only in a JavaScript project: one whose main language is JavaScript or TypeScript, or with no other stack's manifest. In another stack's repo its own commands come first, and `package.json` fills only an empty `build`, `dev` or `start` (the asset pipeline).
+
+## Build tool
+
+`stack.build` is the tool the build script runs. faf follows the `build` script (then `build:*`, `compile`, `bundle`, `prepare`) through `npm/pnpm/yarn/bun run`, `run-p`/`run-s`, `concurrently`, `npx`, `cross-env` and env settings, skipping the test and lint scripts a build runs. A framework (Next.js, Nuxt, Gatsby, Astro, Remix, Angular, Vue CLI) or a bundler beats an orchestrator (Turborepo, Nx, Lerna), which beats a `tsc` type-check: `tsc -b && vite build` is Vite. A package that is only installed is not the build tool; a config file fills the slot only when no script names one. In a Python-led repo the PEP 517 backend is the build.
+
+## Language and type
+
+`project.main_language` comes from the repo's bytes of code. The manifest's language stands when its family has at least 20% of the code; otherwise the language with the most code wins, and `# found:` says why (`C has the most code (98%)`). Under 10 KB of code the manifest's answer stands. Markup, docs, data, vendored folders, minified files and links are not counted.
+
+A manifest or build file sets `project.type` only when the code backs its language (its family has at least 5% of the code). Otherwise it stays in `# found:` as a hint and detection carries on.
+
 ## Not read as declared
 
 Values a project generator writes are not the project's: Spring Initializr's `demo`, Android Studio's `My Application`, `module app`, and descriptions such as "A new Flutter project." A value built from a variable (`${project.name}`, `$(Name)`) is skipped too.

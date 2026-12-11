@@ -125,6 +125,18 @@ faf share --copy   # and copy it to the clipboard
 faf share --raw    # the encoded string only
 ```
 
+## hash
+
+The facts hash of `project.faf` (or the file you name): the value fafHub keeps for each version, so anyone can recompute it. It counts the facts (description, topics, license, languages, goal), not stars, forks, timestamps or comments. Same facts, same hash.
+
+```bash
+faf hash               # v1:<sha256>  project.faf
+faf hash acme.faf      # a named file
+faf hash --json        # file, version and hash
+```
+
+Nothing is written.
+
 ## conductor
 
 Moves context between `project.faf` and a Conductor config.
