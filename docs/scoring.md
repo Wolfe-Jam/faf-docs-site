@@ -24,6 +24,18 @@ Every `.faf` is scored against the same 33 slots:
 
 `project.type` is your app-type. `faf init`, `faf auto` and `faf git` detect it and write `slotignored` into every slot it doesn't use — a CLI counts 12 slots, an Agent Plugins package (`agent-plugin`) 11, a full-stack app 21. Everything else stays active: filled, or empty.
 
+`slotignored` comes only from the app-type. One written by hand into a slot your type counts is opened again by `faf auto`, and `faf score` names it until then. `faf edit project.type <type>` sets the slots for the new type.
+
+### MCP servers
+
+An MCP server narrows from `mcp` to a variant from your repo's facts. With no database among the manifest's runtime dependencies it is `mcp-stateless` (15 slots: database and connection are left out); with a database driver, client or ORM it is `mcp-database` (17 slots, the database filled from the fact). `# found:` says which:
+
+```yaml
+type: mcp-stateless  # found: MCP SDK signal + mcp-stateless: no database in package.json
+```
+
+With no manifest faf reads, the type stays `mcp`. faf never moves a variant back to `mcp-stateless`: a database no manifest names is yours to state.
+
 The slots you don't use stay visible. `faf score` lists all 33:
 
 ```text
@@ -39,6 +51,15 @@ The slots you don't use stay visible. `faf score` lists all 33:
 ## What counts as empty
 
 A missing slot, an empty value, or a placeholder word — `None`, `N/A`, `null`, `unknown`, `TBD`, `TODO`, `not applicable` — counts as empty. Only `slotignored` takes a slot out of the score, and faf writes it from your app-type.
+
+## When 100% is out of reach
+
+Words typed into a slot your type counts cap the score while they stay, and `faf score` says so:
+
+```text
+94% is the highest score possible while these stay: stack.hosting 'None'.
+Fix it yourself, ask your AI, or report it to team@faf.one
+```
 
 ## A file without the enterprise markers
 
