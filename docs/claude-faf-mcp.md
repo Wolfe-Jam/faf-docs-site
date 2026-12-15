@@ -34,11 +34,12 @@ The goal and the six W's (who, what, why, where, when, how) are yours. claude-fa
 
 ## Tools
 
-Fourteen shown by default; `FAF_TOOLS=all` shows 30. Every tool stays callable by name either way.
+Fifteen shown by default; `FAF_TOOLS=all` shows 30. Every tool stays callable by name either way.
 
 | Tool | Does |
 |---|---|
-| `faf_init` | create `project.faf` for the folder; faf-cli detects the stack |
+| `faf_init` | create `project.faf` in a project's root folder; faf-cli detects the stack. A subfolder of a git repo without its own manifest, the home folder and `/` are refused, before any folder is created |
+| `faf_git` | author a `project.faf` from a `https://github.com/<owner>/<repo>` URL (clones it with git); the goal and six W's stay empty, and the repo's suggestions are returned |
 | `faf_auto` | fill `project.faf` from the repo's own files, then write `CLAUDE.md` |
 | `faf_go` | the goal and the six W's: suggestions with their source, for you to confirm |
 | `faf_score` | AI-readiness 0–100, from faf-cli |
