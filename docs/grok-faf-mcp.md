@@ -33,7 +33,7 @@ Twelve shown by default on the local server; `FAF_TOOLS=all` exposes the rest. E
 | `rag_query` · `rag_cache_stats` · `rag_cache_clear` | ask Grok about the project, with a cache |
 | `faf_orchestrate_recommendation` | read the drift signals and recommend a refresh — advisory, it never runs one |
 | `faf_get_orchestration_policy` | show the policy the orchestrator uses |
-| `faf_init` | write `project.faf` for this folder, with the enterprise slots marked, and report its score |
+| `faf_init` | write `project.faf` for this folder, with the enterprise slots marked, and report its score; a new one only in a project's root folder (a subfolder of a git repo without its own manifest, the home folder and `/` are refused, before any folder is created). The reply lists faf-cli's suggestions for the goal and six W's, with their source, for you to confirm; none is written |
 | `faf_score` | AI-readiness 0–100, `populated/active` slots |
 | `faf_sync` | write the `.faf` block into `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `GEMINI.md` — your prose below it is kept |
 | `faf_trust` | check the file and report its score |
@@ -45,7 +45,7 @@ Resources: `claude-faf://context` (the parsed `.faf` + score) and `claude-faf://
 Every tool carries MCP tool annotations, so your client knows when to ask first:
 
 - **Read only:** `faf_score`, `faf_trust`, `faf_get_orchestration_policy`, `rag_cache_stats`, and `rag_query` (the one tool that reaches the network, xAI Collections). With `FAF_TOOLS=all`, also `faf_list` and `faf_read`.
-- **Can delete or overwrite:** `faf_init` with `force`; with `FAF_TOOLS=all`, `faf_clear` and `faf_write`. `faf_write` never writes `.faf-dna`, stays inside the project folder (not `.git/`), and replaces an existing `project.faf`, `*.faf`, `CLAUDE.md` or `AGENTS.md` only with `overwrite: true`.
+- **Can delete or overwrite:** `faf_init` with `force`; with `FAF_TOOLS=all`, `faf_clear` and `faf_write`. `faf_write` never writes `.faf-dna`, stays inside the project folder (not `.git/`), replaces an existing `project.faf`, `*.faf`, `CLAUDE.md` or `AGENTS.md` only with `overwrite: true`, and writes a new `project.faf` only in a project's root folder.
 - **Write without losing anything:** the rest. `faf_sync` keeps your prose, `rag_cache_clear` only empties memory, and `refresh_faf`, `refresh_fafm`, `refresh_blend`, `faf_orchestrate_recommendation` and the FRC tools append small receipt files (`.faf-refresh-receipts.json`, `.fafm-refresh-receipts.json`, `.frc-usage-receipts.json`) to your project folder.
 
 ## Local or hosted
