@@ -37,15 +37,16 @@ Fifteen shown by default; `FAF_TOOLS=all` exposes all twenty-nine. Every tool st
 
 | Tool | Does |
 |---|---|
+| `faf_init` | create `project.faf` in the current folder or the path you give; a new one only in a project's root folder (a subfolder of a git repo without its own manifest, the home folder and `/` are refused, before any folder is created) |
 | `faf_auto` | zero → context: detect the stack, interrogate the repo, write `project.faf` and `CLAUDE.md` in this folder (a `project.faf` one folder up is never rewritten) |
 | `faf_score` | AI-readiness 0–100 with the slot-by-slot gaps |
 | `faf_go` | the goal and six W's: suggestions with their source, for you to confirm |
 | `faf_agents` · `faf_cursor` · `faf_gemini` | import / export / sync `AGENTS.md`, `.cursorrules`, `GEMINI.md` |
-| `faf_claude` | write `CLAUDE.md` (+ the three above with flags or `all`) from `project.faf` |
+| `faf_claude` | write `CLAUDE.md` (+ the three above, and `.github/copilot-instructions.md`, with flags or `all`) from `project.faf` |
 | `faf_sync` | reconcile `project.faf` with package.json (name and stack, never the goal) — dry-run lists each change, `apply:true` writes |
 | `faf_trust` · `faf_doctor` · `faf_check` | validate, diagnose, quality-check the file |
 | `faf_context` · `faf_read` · `faf_write` | read the context, read or write files (`faf_write` never writes `.faf-dna`, stays in the project folder, and replaces an existing `project.faf`, `CLAUDE.md` or `AGENTS.md` only with `overwrite: true`) |
-| `faf_git` | author `project.faf` from a GitHub URL |
+| `faf_git` | author `project.faf` from a GitHub URL; with `path`, only into a project's root folder (refused before it clones) |
 
 Resources: `faf://context` (the parsed `.faf` + score) and `faf://status` (score, tier, path).
 
