@@ -36,6 +36,12 @@ type: mcp-stateless  # found: MCP SDK signal + mcp-stateless: no database in pac
 
 With no manifest faf reads, the type stays `mcp`. faf never moves a variant back to `mcp-stateless`: a database no manifest names is yours to state.
 
+### Jira projects
+
+A Jira project with no code of its own is `jira`: 8 slots, its name, goal and the six W's. The language, stack and monorepo slots are `slotignored`; they belong to the linked repo's own `.faf`. faf never detects `jira` from a repo: set it with `faf edit project.type jira`, or write it from your own tool.
+
+A tool that writes a `.faf` without `faf init` reads the same table from faf-cli instead of keeping a copy: `appTypeSlots('jira')` lists the active and `slotignored` slot paths, and `slotsForType(data, { addSections: true })` writes `slotignored` into the slots the type leaves out.
+
 The slots you don't use stay visible. `faf score` lists all 33:
 
 ```text
