@@ -30,6 +30,16 @@ faf
 
 Detects your stack, writes `project.faf`, scores it 0–100%. Run it in your repo's root folder: that is the only place `project.faf` goes.
 
+Under 100%, at a terminal, it then asks: "Would you like to take this project's context score to 100%? [Y/n]". Enter starts the interview: the goal and the six W's (who, what, why, where, when, how) first, each with a suggestion from the repo in gray, then the stack slots. Each answer is written as you give it; quit any time and the next `faf go` asks the slots still empty. Scripts, CI and AI agents are never asked.
+
+When two values had an equal claim on a slot, faf writes the more likely one and notes the other on that line:
+
+```yaml
+hosting: Fly.io # picked by faf; also found: Docker Compose (faf go asks)
+```
+
+`faf go` asks which one, once. Enter keeps the pick; either way the note goes.
+
 ## C — Use it
 
 ```
