@@ -58,6 +58,24 @@ The slots you don't use stay visible. `faf score` lists all 33:
 
 A missing slot, an empty value, or a placeholder word — `None`, `N/A`, `null`, `unknown`, `TBD`, `TODO`, `not applicable` — counts as empty. Only `slotignored` takes a slot out of the score, and faf writes it from your app-type.
 
+## Is it true? `faf check --facts`
+
+The score counts filled slots, not true ones: a file can say Python in a TypeScript repo and still score 100%. `faf check --facts` detects the repo afresh and compares it with the file, one line per fact:
+
+```text
+  ! project.main_language  Python  repo shows TypeScript
+  ? human_context.who      People who run MCP servers, and anyone checking…  only a person can confirm
+  ! stack.cicd             CircleCI  repo shows GitHub Actions
+  ✓ commands.build         npm run build  matches
+```
+
+- `✓` matches: the file and the repo agree, in whole words (`Bun (bun build) + tsc` matches `Bun`; `JavaScript` never matches `Java`).
+- `!` a question: the repo shows something else, or a key file isn't there. Detection can be wrong, so it asks; change a fact with `faf edit`.
+- `○` not checked: detection found nothing to compare with.
+- `?` only a person can confirm: the goal and the six W's.
+
+It compares the stack slots, the project type, `tech_stack` (against the dependencies your manifests declare), `commands` and `key_files`. Nothing is written and the score doesn't change. A mismatch warns (exit 0); `--fail-on-mismatch` exits 1 for CI; `--json` prints the same result.
+
 ## When 100% is out of reach
 
 Words typed into a slot your type counts cap the score while they stay, and `faf score` says so:
